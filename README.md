@@ -1,8 +1,8 @@
 # LDA feature reduction + SVM: voice gender classification
 
-Course assignment (CMP5130, Machine Learning and Pattern Recognition, Bahçeşehir University).
-It classifies voice recordings as male or female from 20 acoustic features. LDA reduces the
-features first, then five classifiers are compared on a held-out 30% test split.
+A comparison of five classifiers that label voice recordings as male or female from 20 acoustic
+features, after Linear Discriminant Analysis reduces those features to a single component. Course
+assignment for CMP5130, Machine Learning and Pattern Recognition (Bahçeşehir University).
 
 ## Results
 
@@ -16,7 +16,11 @@ Test accuracy (stratified 70/30 split, `random_state=42`, 951 test samples):
 | SVM, polynomial kernel (degree 3) | 96.5% |
 | Decision tree | 95.7% |
 
-Confusion matrices for each model are in [`figures/`](figures).
+Confusion matrix for the SVM with RBF kernel:
+
+![Confusion matrix, SVM with RBF kernel](figures/svm_rbf_kernel.png)
+
+Confusion matrices for the other models are in [`figures/`](figures).
 
 ## Method
 
@@ -31,13 +35,14 @@ Confusion matrices for each model are in [`figures/`](figures).
 
 ## Run it
 
+The data is the Kaggle *Gender Recognition by Voice* dataset, included as `voice.csv`.
+
 ```bash
 pip install -r requirements.txt
 python lda_svm_voice.py
 ```
 
-Data: the Kaggle *Gender Recognition by Voice* dataset, included as `voice.csv`.
-
 ## License
 
-Code under the [MIT License](LICENSE). `voice.csv` is the public Gender Recognition by Voice dataset and stays under its original terms.
+Code under the [MIT License](LICENSE). `voice.csv` is the public Gender Recognition by Voice
+dataset and stays under its original terms.
