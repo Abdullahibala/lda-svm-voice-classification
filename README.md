@@ -1,13 +1,39 @@
-# LDA-and-SVM
-Implementing Linear Discriminant Analysis Feature Reduction and Support Vector Machine Classifiers on Voice Clasification data set.
+# LDA feature reduction + SVM: voice gender classification
 
-1. Linear Discriminant Analysis: 
-# apply Linear Discriminant Analysis Feature Reduction with 10 most important components on the properly prepared and standard scaled features from the Voice classification data set with 30% test size for the split percentage, use the obtained reduced features to train,fit and predict on both Logistic Regression and Desicion Tree classifiers , report the accuracy percentages and use the trained models to obtain the confusion matrices and the classification report on the test part of the data set, plot the confusion matrices as a graphs.
+Course assignment (CMP5130, Machine Learning and Pattern Recognition, Bahçeşehir University).
+It classifies voice recordings as male or female from 20 acoustic features. LDA reduces the
+features first, then five classifiers are compared on a held-out 30% test split.
 
-Tip: the labels are in text form convert them into binary numeric form in order to properly work on classifiers.
+## Results
 
-Tip: use the plot_confusion_matrix method from sklearn.metrics as it is the cleanest approach to output the confusion matrix . 
+Test accuracy (stratified 70/30 split, `random_state=42`, 951 test samples):
 
-	
-2. Support Vector Machine Classification:
-# apply Support Vector Machine Classifiers with Linear Kernel,3rd degree Polynomial Kernel,RBF"Gaussian" kernel on the feature reduced data obtained from the previous section, report the accuracy percentage and use the trained models to obtain the confusion matrices and the classification report on the test part of the data set, plot the confusion matrices as a graphs.
+| Classifier (on the LDA feature) | Accuracy |
+|---|---|
+| SVM, RBF kernel | **97.7%** |
+| Logistic regression | 97.6% |
+| SVM, linear kernel | 97.6% |
+| SVM, polynomial kernel (degree 3) | 96.5% |
+| Decision tree | 95.7% |
+
+Confusion matrices for each model are in [`figures/`](figures).
+
+## Method
+
+1. Load `voice.csv` (3,168 recordings, 20 features + label) and encode the label as 0/1.
+2. Standard-scale the features (fit on the training split only).
+3. Reduce with Linear Discriminant Analysis. With two classes LDA gives at most **one** component,
+   so the script keeps that component and also reports the 10 original features with the largest
+   LDA weights.
+4. Train logistic regression, a decision tree and SVMs with linear, cubic polynomial and RBF
+   kernels on the reduced feature; print accuracy and a classification report, and plot the
+   confusion matrix for each.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python lda_svm_voice.py
+```
+
+Data: the Kaggle *Gender Recognition by Voice* dataset, included as `voice.csv`.
