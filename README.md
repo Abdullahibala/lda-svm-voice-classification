@@ -37,3 +37,7 @@ python lda_svm_voice.py
 ```
 
 Data: the Kaggle *Gender Recognition by Voice* dataset, included as `voice.csv`.
+
+## License
+
+Code under the [MIT License](LICENSE). `voice.csv` is the public Gender Recognition by Voice dataset and stays under its original terms.
